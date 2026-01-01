@@ -1,0 +1,16 @@
+[Unit]
+Description=Raspberry Pi Night Camera service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/Pi-Camera
+ExecStart=/opt/Pi-Camera/bin/python3 /opt/Pi-Camera/main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

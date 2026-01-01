@@ -1,0 +1,12 @@
+# Pi-Camera dependencies
+requests>=2.28.0
+
+# DHT22 sensor (optional - only if Sensor.Enabled = true)
+adafruit-circuitpython-dht>=4.0.0
+RPi.GPIO>=0.7.0
+
+# Already included in Python 3.9+
+# configparser
+# logging
+# threading
+# statistics

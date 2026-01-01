@@ -1,0 +1,80 @@
+# Pi-Camera Configuration
+# Copier ce fichier vers config.ini et adapter les valeurs
+
+[Global]
+# Niveau de log: Debug, Info, Warning, Error
+LogLevel = Info
+
+# Identifiant unique de la caméra (utilisé dans l'URL RTMP)
+CameraName = camera01
+
+# Adresse IP ou DNS du serveur RTMP (nginx)
+CentralServerDns = 192.168.1.100
+
+# Nom de l'application RTMP (correspond à "application" dans nginx.conf)
+ApplicationName = pi
+
+
+[HomeAssistant]
+# Activer l'intégration Home Assistant
+Enabled = false
+
+# URL de Home Assistant (avec le port)
+Url = http://homeassistant.local:8123
+
+# Token d'accès longue durée (Profil -> Jetons d'accès longue durée)
+Token = YOUR_LONG_LIVED_TOKEN
+
+# Préfixe des entités créées (sensor.<prefix>_status, etc.)
+EntityPrefix = pi_camera
+
+
+[Sensor]
+# Activer le capteur DHT22 (température/humidité)
+Enabled = false
+
+# Pin GPIO du capteur (4, 17, 22, ou 27)
+Pin = 4
+
+# Intervalle en secondes entre les relevés moyennés
+Interval = 60
+
+
+[Video]
+# Résolution (largeur x hauteur)
+# Valeurs courantes: 1920x1080 (Full HD), 1280x720 (HD), 640x480 (SD)
+Width = 1920
+Height = 1080
+
+# Images par seconde (1-120)
+Framerate = 30
+
+# Débit en bits par seconde
+# 5000000 = 5 Mbps (recommandé pour 1080p)
+# 3000000 = 3 Mbps (économie de bande passante)
+# 10000000 = 10 Mbps (haute qualité)
+Bitrate = 5000000
+
+# Intervalle entre les keyframes (I-frames)
+# Recommandé: 2x framerate pour 2 secondes entre keyframes
+# Important pour les coupures propres dans MotionEye
+Intra = 60
+
+# Profil H264: baseline, main, high
+# baseline: moins de charge CPU, meilleure compatibilité
+# main/high: meilleure compression, plus de charge
+Profile = baseline
+
+# HDR: 0 (désactivé) ou 1 (activé)
+HDR = 1
+
+# Rotation de l'image: 0, 90, 180, 270
+Rotation = 0
+
+# Mode autofocus: manual, auto, continuous
+AutoFocusMode = continuous
+
+# Fichier de réglage de la caméra (spécifique au modèle)
+# IMX708 Wide NoIR: /usr/share/libcamera/ipa/rpi/vc4/imx708_wide_noir.json
+# IMX708 Standard: /usr/share/libcamera/ipa/rpi/vc4/imx708.json
+TuningFile = /usr/share/libcamera/ipa/rpi/vc4/imx708_wide_noir.json
